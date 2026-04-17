@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <meta name="description" content="RugRadar — Solana meets Intelligence. Real-time rug detection and security scoring for every new Solana token, powered by DexScreener." />
+
+  <title>RugRadar — Solana Rug Detection & Security Scoring</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="RugRadar — Solana meets Intelligence" />
+  <meta property="og:description" content="Real-time rug detection & security scoring for every Solana token, powered by DexScreener." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Interactive radar background -->
+  <canvas id="radar-bg" aria-hidden="true"></canvas>
+
+  <!-- NAVIGATION -->
+  <header class="nav" role="banner">
+    <a href="#" class="nav__brand" aria-label="RugRadar home">
+      <img src="assets/logo.png" alt="RugRadar logo" class="nav__logo" />
+      <span class="nav__brand-text">RugRadar</span>
+    </a>
+
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="#scanner" class="nav__link">Scanner</a>
+      <a href="#methodology" class="nav__link">Methodology</a>
+      <a href="#how-it-works" class="nav__link">How it Works</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="https://x.com/rugradarapp" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="X (Twitter)" title="X / Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://github.com/rugradar.app" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://gmgn.ai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost hide-sm">Buy Coin</a>
+      <button id="connectWalletBtn" class="btn btn--primary" type="button">
+        <span class="btn__dot" aria-hidden="true"></span>
+        <span id="walletLabel">Connect Wallet</span>
+      </button>
+    </div>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu drawer -->
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+    <a href="#scanner" class="nav__link">Scanner</a>
+    <a href="#methodology" class="nav__link">Methodology</a>
+    <a href="#how-it-works" class="nav__link">How it Works</a>
+    <a href="https://gmgn.ai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Buy Coin</a>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__tag">
+          <span class="hero__tag-dot"></span>
+          LIVE · Solana feed · Powered by DexScreener
+        </div>
+
+        <h1 class="hero__title">
+          Solana meets
+          <span class="hero__title-accent">Intelligence</span>
+        </h1>
+
+        <p class="hero__sub">
+          Real-time security scoring for every new Solana token.
+          RugRadar analyzes on-chain signals, liquidity traps, mint authority,
+          and holder patterns — so you don't get rugged.
+        </p>
+
+        <div class="hero__ctas">
+          <a href="#scanner" class="btn btn--primary btn--lg">
+            Open Scanner
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <button id="demoBtn" class="btn btn--demo btn--lg" type="button">
+            <span id="demoIcon">▶</span>
+            <span id="demoLabel">Start Demo</span>
+          </button>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__value" data-count="48217">0</div>
+            <div class="stat__label">Tokens Scanned</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value" data-count="3104">0</div>
+            <div class="stat__label">Rugs Detected</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value stat__value--pct" data-count="94">0</div>
+            <div class="stat__label">Detection Accuracy</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value" data-count="12">0</div>
+            <div class="stat__label">Signals Tracked</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="radar-frame">
+          <div class="radar-sweep"></div>
+          <div class="radar-ring radar-ring--1"></div>
+          <div class="radar-ring radar-ring--2"></div>
+          <div class="radar-ring radar-ring--3"></div>
+          <div class="radar-cross radar-cross--h"></div>
+          <div class="radar-cross radar-cross--v"></div>
+          <div class="radar-blip radar-blip--1"></div>
+          <div class="radar-blip radar-blip--2"></div>
+          <div class="radar-blip radar-blip--3"></div>
+          <div class="radar-blip radar-blip--4 radar-blip--danger"></div>
+          <img src="assets/logo.png" alt="" class="radar-logo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SCANNER / LIVE FEED -->
+    <section class="scanner" id="scanner">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Live Feed</div>
+          <h2 class="section-title">Newest launches on <span class="accent">Solana</span></h2>
+        </div>
+        <div class="scanner__filters">
+          <button class="chip chip--active" data-filter="all">All</button>
+          <button class="chip" data-filter="safe">Safe</button>
+          <button class="chip" data-filter="caution">Caution</button>
+          <button class="chip" data-filter="danger">Danger</button>
+        </div>
+      </div>
+
+      <div class="token-grid" id="tokenGrid">
+        <!-- Token cards injected via JS -->
+      </div>
+
+      <div class="scanner__footer">
+        <button id="refreshBtn" class="btn btn--ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          Refresh Feed
+        </button>
+        <span id="scannerNote" class="scanner__note">Connecting to DexScreener…</span>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="methodology" id="methodology">
+      <div class="eyebrow">Methodology</div>
+      <h2 class="section-title">How we score a token</h2>
+      <p class="section-sub">Every token is evaluated against 12 on-chain signals. We weight them, stress-test them against historical rug patterns, and surface a single 0–100 safety score.</p>
+
+      <div class="signal-grid">
+        <article class="signal-card">
+          <div class="signal-card__num">01</div>
+          <h3 class="signal-card__title">Mint Authority</h3>
+          <p class="signal-card__desc">Is mint authority renounced? Active mint = unlimited supply risk.</p>
+        </article>
+        <article class="signal-card">
+          <div class="signal-card__num">02</div>
+          <h3 class="signal-card__title">Freeze Authority</h3>
+          <p class="signal-card__desc">Can the dev freeze your tokens mid-trade? Catastrophic if yes.</p>
+        </article>
+        <article class="signal-card">
+          <div class="signal-card__num">03</div>
+          <h3 class="signal-card__title">LP Lock Status</h3>
+          <p class="signal-card__desc">Is liquidity burned or locked? For how long and with whom?</p>
+        </article>
+        <article class="signal-card">
+          <div class="signal-card__num">04</div>
+          <h3 class="signal-card__title">Top Holder Concentration</h3>
+          <p class="signal-card__desc">% supply held by top 10 wallets. Above 30% is a red flag.</p>
+        </article>
+        <article class="signal-card">
+          <div class="signal-card__num">05</div>
+          <h3 class="signal-card__title">Dev Wallet History</h3>
+          <p class="signal-card__desc">Has the deployer rugged before? We cross-reference every address.</p>
+        </article>
+        <article class="signal-card">
+          <div class="signal-card__num">06</div>
+          <h3 class="signal-card__title">Bundle Detection</h3>
+          <p class="signal-card__desc">Snipers buying in the same block as launch. Signals insider bundles.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how-it-works">
+      <div class="how__grid">
+        <div>
+          <div class="eyebrow">Workflow</div>
+          <h2 class="section-title">Three steps. Zero rugs.</h2>
+          <p class="section-sub">Built for degens who want to ape fast, but not get rekt.</p>
+
+          <a href="https://gmgn.ai" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg how__cta">
+            Launch on GMGN.ai
+          </a>
+        </div>
+
+        <ol class="how__steps">
+          <li class="how__step">
+            <div class="how__step-num">1</div>
+            <div class="how__step-body">
+              <h3 class="how__step-title">Connect Solana wallet</h3>
+              <p class="how__step-desc">Phantom, Solflare, or Backpack. Read-only, we never touch your funds.</p>
+            </div>
+          </li>
+          <li class="how__step">
+            <div class="how__step-num">2</div>
+            <div class="how__step-body">
+              <h3 class="how__step-title">Paste any mint or watch the feed</h3>
+              <p class="how__step-desc">Every new Solana pool with liquidity is scored in real time via DexScreener.</p>
+            </div>
+          </li>
+          <li class="how__step">
+            <div class="how__step-num">3</div>
+            <div class="how__step-body">
+              <h3 class="how__step-title">Decide in 3 seconds</h3>
+              <p class="how__step-desc">Green, yellow, red. Click into any token for the full signal breakdown.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/logo.png" alt="" class="footer__logo" />
+        <div>
+          <div class="footer__name">RugRadar</div>
+          <div class="footer__tag">Solana meets Intelligence</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="https://x.com/rugradarapp" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="https://github.com/rugradar.app" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://gmgn.ai" target="_blank" rel="noopener noreferrer">Buy Coin</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 RugRadar. Not financial advice.</span>
+      <span class="footer__net">
+        <span class="footer__net-dot"></span>
+        Solana Mainnet
+      </span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
